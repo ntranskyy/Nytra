@@ -44,6 +44,13 @@ void exhandler(struct regs *r)
     vgahex(r->err);
     vgaputs(" eip=");
     vgahex(r->eip);
+    if (r->intno == 14) {
+        u32 cr2;
+
+        asm volatile("mov %%cr2, %0" : "=r"(cr2));
+        vgaputs(" addr=");
+        vgahex(cr2);
+    }
     vgaputc('\n');
 
     for (;;)

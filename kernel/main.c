@@ -7,6 +7,7 @@
 
 #include <nytra/gdt.h>
 #include <nytra/interrupt.h>
+#include <nytra/paging.h>
 #include <nytra/pmm.h>
 #include <nytra/vga.h>
 
@@ -18,6 +19,10 @@ void kmain(void)
     gdtinit();
     idtinit();
     meminit();
+    paginginit();
+
+    // shit
+     // *(volatile u32 *)0x20000000 = 1;
 
     vgaputs("memory: ");
     vgadec(memtotal());
