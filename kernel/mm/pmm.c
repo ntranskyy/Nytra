@@ -22,6 +22,11 @@ static void setfree(u32 p)
     bitmap[p / 32] &= ~(1u << (p % 32));
 }
 
+static void setused(u32 p)
+{
+    bitmap[p / 32] |= 1u << (p % 32);
+}
+
 static int isused(u32 p)
 {
     return bitmap[p / 32] & (1u << (p % 32));
@@ -68,22 +73,30 @@ void meminit(void)
     }
 }
 
-u32 pagealloc(void)
+u32 pagesalloc(u32 count)
 {
-    u32 i, b;
+    u32 i, j, run = 0, start = 0;
 
-    for (i = 0; i < maxpage / 32 + 1; i++) {
-        if (bitmap[i] == 0xffffffff)
+    for (i = 0; i < maxpage; i++) {
+        if (isused(i)) {
+            run = 0;
             continue;
-        for (b = 0; b < 32; b++) {
-            if (!(bitmap[i] & (1u << b))) {
-                bitmap[i] |= 1u << b;
-                nfree--;
-                return (i * 32 + b) * pagesize;
-            }
+        }
+        if (!run)
+            start = i;
+        if (++run == count) {
+            for (j = start; j < start + count; j++)
+                setused(j);
+            nfree -= count;
+            return start * pagesize;
         }
     }
     return 0;
+}
+
+u32 pagealloc(void)
+{
+    return pagesalloc(1);
 }
 
 void pagefree(u32 addr)

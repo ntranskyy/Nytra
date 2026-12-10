@@ -13,7 +13,7 @@ cflags="-m32 -march=i386 -std=gnu11 -O2 -Wall -Wextra -ffreestanding
 rm -rf build
 mkdir -p build
 
-for f in kernel/main.c kernel/mm/pmm.c kernel/mm/paging.c drivers/tty/vga.c \
+for f in kernel/main.c kernel/mm/pmm.c kernel/mm/paging.c kernel/mm/heap.c drivers/tty/vga.c \
          arch/x86/kernel/gdt.c arch/x86/kernel/idt.c arch/x86/kernel/interrupt.c; do
     gcc $cflags -c $f -o build/$(basename $f .c).o
 done

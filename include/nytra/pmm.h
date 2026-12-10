@@ -13,6 +13,7 @@
 
 void meminit(void);
 u32 pagealloc(void);
+u32 pagesalloc(u32 count);
 void pagefree(u32 addr);
 u32 memtotal(void);
 u32 memfree(void);
