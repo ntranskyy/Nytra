@@ -7,7 +7,7 @@
 
 #include <nytra/types.h>
 #include <nytra/bootinfo.h>
-#include <nytra/pmm.h>
+#include <nytra/mm/pmm.h>
 
 #define maxmem 0x100000000ull
 #define npages (maxmem / pagesize)

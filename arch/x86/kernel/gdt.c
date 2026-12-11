@@ -6,7 +6,7 @@
  */
 
 #include <nytra/types.h>
-#include <nytra/gdt.h>
+#include <nytra/arch/gdt.h>
 
 #define gdtcount 3
 #define gdtcode  0x9a

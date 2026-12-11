@@ -6,8 +6,8 @@ A small 32 bit operating system for x86 written in C and NASM
 
 - boot sector with E820 memory map
 - GDT and IDT
-- physical page allocator
-- protected mode
+- protected mode and paging
+- physical page allocator and heap
 
 ## build
 
@@ -20,13 +20,7 @@ Needs `nasm` and `gcc`
 ## run
 
 ```
-./build.sh run
-```
-
-## clean
-
-```
-./build.sh clean
+qemu-system-i386 -drive format=raw,file=build/nytra.img
 ```
 
 ## License

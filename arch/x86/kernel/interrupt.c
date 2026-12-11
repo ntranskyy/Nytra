@@ -5,8 +5,8 @@
  * interrupt.c - cpu exception handler
  */
 
-#include <nytra/interrupt.h>
-#include <nytra/vga.h>
+#include <nytra/arch/interrupt.h>
+#include <nytra/kprintf.h>
 
 static const char *exname(u32 n)
 {
@@ -38,20 +38,14 @@ static const char *exname(u32 n)
 
 void exhandler(struct regs *r)
 {
-    vgaputs("\nexception: ");
-    vgaputs(exname(r->intno));
-    vgaputs(" err=");
-    vgahex(r->err);
-    vgaputs(" eip=");
-    vgahex(r->eip);
+    kprintf("\nexception: %s err=%x eip=%x", exname(r->intno), r->err, r->eip);
     if (r->intno == 14) {
         u32 cr2;
 
         asm volatile("mov %%cr2, %0" : "=r"(cr2));
-        vgaputs(" addr=");
-        vgahex(cr2);
+        kprintf(" addr=%x", cr2);
     }
-    vgaputc('\n');
+    kprintf("\n");
 
     for (;;)
         asm volatile("cli; hlt");

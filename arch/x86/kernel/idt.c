@@ -6,7 +6,7 @@
  */
 
 #include <nytra/types.h>
-#include <nytra/interrupt.h>
+#include <nytra/arch/interrupt.h>
 
 #define idtcount 256
 #define idtcode  0x08

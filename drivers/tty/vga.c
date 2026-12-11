@@ -6,7 +6,7 @@
  */
 
 #include <nytra/types.h>
-#include <nytra/vga.h>
+#include <nytra/drivers/vga.h>
 
 #define vgabase 0xb8000
 #define vgacols 80
@@ -55,37 +55,4 @@ void vgaputc(char c)
         vgascroll();
         row = vgarows - 1;
     }
-}
-
-void vgaputs(const char *s)
-{
-    while (*s)
-        vgaputc(*s++);
-}
-
-void vgahex(u32 v)
-{
-    static const char hex[] = "0123456789abcdef";
-    int i;
-
-    vgaputs("0x");
-    for (i = 28; i >= 0; i -= 4)
-        vgaputc(hex[(v >> i) & 0xf]);
-}
-
-void vgadec(u32 v)
-{
-    char tmp[10];
-    int i = 0;
-
-    if (!v) {
-        vgaputc('0');
-        return;
-    }
-    while (v) {
-        tmp[i++] = '0' + v % 10;
-        v /= 10;
-    }
-    while (i)
-        vgaputc(tmp[--i]);
 }

@@ -6,7 +6,7 @@
  */
 
 #include <nytra/types.h>
-#include <nytra/paging.h>
+#include <nytra/mm/paging.h>
 
 #define pdcount 1024
 #define ptcount 1024

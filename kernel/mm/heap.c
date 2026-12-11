@@ -6,8 +6,8 @@
  */
 
 #include <nytra/types.h>
-#include <nytra/pmm.h>
-#include <nytra/heap.h>
+#include <nytra/mm/pmm.h>
+#include <nytra/mm/heap.h>
 
 #define gran 8
 

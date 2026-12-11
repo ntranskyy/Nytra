@@ -5,16 +5,17 @@
  * main.c - kernel entry point
  */
 
-#include <nytra/gdt.h>
-#include <nytra/interrupt.h>
-#include <nytra/paging.h>
-#include <nytra/pmm.h>
-#include <nytra/vga.h>
+#include <nytra/arch/gdt.h>
+#include <nytra/arch/interrupt.h>
+#include <nytra/kprintf.h>
+#include <nytra/mm/paging.h>
+#include <nytra/mm/pmm.h>
+#include <nytra/drivers/vga.h>
 
 void kmain(void)
 {
     vgaclear();
-    vgaputs("Nytra 0.0.1\n");
+    kprintf("Nytra 0.0.1\n");
 
     gdtinit();
     idtinit();
@@ -24,11 +25,7 @@ void kmain(void)
     // shit
      // *(volatile u32 *)0x20000000 = 1;
 
-    vgaputs("memory: ");
-    vgadec(memtotal());
-    vgaputs(" kib total, ");
-    vgadec(memfree());
-    vgaputs(" kib free\n");
+    kprintf("memory: %u kib total, %u kib free\n", memtotal(), memfree());
 
     for (;;)
         asm volatile("cli; hlt");
