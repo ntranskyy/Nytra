@@ -8,6 +8,7 @@ A small 32 bit operating system for x86 written in C and NASM
 - GDT and IDT
 - protected mode and paging
 - physical page allocator and heap
+- irq , pit , keyboard
 
 ## build
 
