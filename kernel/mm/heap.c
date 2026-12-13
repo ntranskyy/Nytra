@@ -90,3 +90,53 @@ void kfree(void *ptr)
         }
     }
 }
+
+void *krealloc(void *ptr, u32 size)
+{
+    struct block *b;
+    void *np;
+    u8 *d, *s;
+    u32 n;
+
+    if (!ptr)
+        return kmalloc(size);
+    if (!size) {
+        kfree(ptr);
+        return 0;
+    }
+
+    b = (struct block *)ptr - 1;
+    if (b->size >= size)
+        return ptr;
+
+    np = kmalloc(size);
+    if (!np)
+        return 0;
+
+    d = np;
+    s = ptr;
+    n = b->size < size ? b->size : size;
+    while (n--)
+        *d++ = *s++;
+
+    kfree(ptr);
+    return np;
+}
+
+void *kcalloc(u32 n, u32 size)
+{
+    u32 total = n * size;
+    void *p;
+    u8 *q;
+
+    if (n && total / n != size)
+        return 0;
+    p = kmalloc(total);
+    if (!p)
+        return 0;
+
+    q = p;
+    while (total--)
+        *q++ = 0;
+    return p;
+}
