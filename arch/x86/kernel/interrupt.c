@@ -2,10 +2,13 @@
  * license: GPL-2.0-only
  * Copyright (C) 2026, Nick Transkyy
  *
- * interrupt.c - cpu exception handler
+ * interrupt.c - cpu exception and irq dispatch
  */
 
 #include <nytra/arch/interrupt.h>
+#include <nytra/arch/pic.h>
+#include <nytra/drivers/keyboard.h>
+#include <nytra/drivers/pit.h>
 #include <nytra/kprintf.h>
 
 static const char *exname(u32 n)
@@ -36,7 +39,7 @@ static const char *exname(u32 n)
     return "reserved";
 }
 
-void exhandler(struct regs *r)
+static void exhandler(struct regs *r)
 {
     kprintf("\nexception: %s err=%x eip=%x", exname(r->intno), r->err, r->eip);
     if (r->intno == 14) {
@@ -49,4 +52,24 @@ void exhandler(struct regs *r)
 
     for (;;)
         asm volatile("cli; hlt");
+}
+
+static void irqhandler(struct regs *r)
+{
+    u32 irq = r->intno - 32;
+
+    if (irq == 0)
+        pithandler();
+    else if (irq == 1)
+        keyboardhandler();
+
+    piceoi(irq);
+}
+
+void isrhandler(struct regs *r)
+{
+    if (r->intno < 32)
+        exhandler(r);
+    else if (r->intno < 48)
+        irqhandler(r);
 }

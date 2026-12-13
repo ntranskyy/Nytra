@@ -42,6 +42,15 @@ void vgaputc(char c)
     if (c == '\n') {
         col = 0;
         row++;
+    } else if (c == '\b') {
+        if (col) {
+            col--;
+        } else if (row) {
+            row--;
+            col = vgacols - 1;
+        }
+        vga[row * vgacols + col] = (vgaattr << 8) | ' ';
+        return;
     } else {
         vga[row * vgacols + col] = (vgaattr << 8) | (u8)c;
         col++;

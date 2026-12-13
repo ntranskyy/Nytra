@@ -12,6 +12,7 @@
 #define idtcode  0x08
 #define idtgate  0x8e
 #define excnum   32
+#define irqnum   16
 
 struct idtentry {
     u16 offsetlow;
@@ -30,6 +31,7 @@ static struct idtentry idt[idtcount];
 static struct idtdesc idtptr;
 
 extern u32 isrtable[];
+extern u32 irqtable[];
 
 static void idtset(int n, u32 handler)
 {
@@ -46,6 +48,8 @@ void idtinit(void)
 
     for (i = 0; i < excnum; i++)
         idtset(i, isrtable[i]);
+    for (i = 0; i < irqnum; i++)
+        idtset(excnum + i, irqtable[i]);
 
     idtptr.limit = sizeof(idt) - 1;
     idtptr.base = (u32)idt;

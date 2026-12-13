@@ -10,11 +10,10 @@
 #include <nytra/types.h>
 
 struct regs {
-    u32 intno;
-    u32 err;
-    u32 eip;
-    u32 cs;
-    u32 eflags;
+    u32 gs, fs, es, ds;
+    u32 edi, esi, ebp, esp, ebx, edx, ecx, eax;
+    u32 intno, err;
+    u32 eip, cs, eflags, useresp, ss;
 };
 
 void idtinit(void);

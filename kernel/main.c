@@ -7,26 +7,51 @@
 
 #include <nytra/arch/gdt.h>
 #include <nytra/arch/interrupt.h>
+#include <nytra/arch/pic.h>
+#include <nytra/drivers/keyboard.h>
+#include <nytra/drivers/pit.h>
+#include <nytra/drivers/tty.h>
+#include <nytra/drivers/vga.h>
 #include <nytra/kprintf.h>
 #include <nytra/mm/paging.h>
 #include <nytra/mm/pmm.h>
-#include <nytra/drivers/vga.h>
+
+static void banner(void)
+{
+    kprintf("##    ## ##    ## ######## ########     ###\n"
+            "###   ##  ##  ##     ##    ##     ##   ## ##\n"
+            "####  ##   ####      ##    ##     ##  ##   ##\n"
+            "## ## ##    ##       ##    ########  ##     ##\n"
+            "##  ####    ##       ##    ##   ##   #########\n"
+            "##   ###    ##       ##    ##    ##  ##     ##\n"
+            "##    ##    ##       ##    ##     ## ##     ##\n");
+}
 
 void kmain(void)
 {
     vgaclear();
-    kprintf("Nytra 0.0.1\n");
+    banner();
+    kprintf("\nnytra 0.0.1\n");
 
     gdtinit();
+    kprintf("gdt ok\n");
     idtinit();
+    kprintf("idt ok\n");
+    picremap();
+    kprintf("pic remapped\n");
+    pitinit();
+    kprintf("pit %u hz\n", 100);
+    keyboardinit();
+    kprintf("keyboard ok\n");
     meminit();
+    kprintf("memory %u kib total, %u kib free\n", memtotal(), memfree());
     paginginit();
+    kprintf("paging on\n");
 
     // shit
      // *(volatile u32 *)0x20000000 = 1;
 
-    kprintf("memory: %u kib total, %u kib free\n", memtotal(), memfree());
-
-    for (;;)
-        asm volatile("cli; hlt");
+    asm volatile("sti");
+    kprintf("interrupts on\n");
+    ttyrun();
 }
