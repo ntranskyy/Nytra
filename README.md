@@ -1,6 +1,6 @@
 # Nytra
 
-A small 32 bit operating system for x86 written in C and NASM
+A small 32 bit kernel for x86 written in C and NASM
 
 ## what works
 
