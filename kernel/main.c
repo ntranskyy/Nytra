@@ -8,6 +8,7 @@
 #include <nytra/arch/gdt.h>
 #include <nytra/arch/interrupt.h>
 #include <nytra/arch/pic.h>
+#include <nytra/drivers/ata.h>
 #include <nytra/drivers/keyboard.h>
 #include <nytra/drivers/pit.h>
 #include <nytra/drivers/tty.h>
@@ -47,6 +48,10 @@ void kmain(void)
     kprintf("memory %u kib total, %u kib free\n", memtotal(), memfree());
     paginginit();
     kprintf("paging on\n");
+    if (atainit())
+        kprintf("ata ok\n");
+    else
+        kprintf("ata none\n");
 
     // shit
      // *(volatile u32 *)0x20000000 = 1;

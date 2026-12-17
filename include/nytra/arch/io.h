@@ -26,3 +26,16 @@ static inline void iowait(void)
 {
     outb(0x80, 0);
 }
+
+static inline void outw(u16 port, u16 val)
+{
+    asm volatile("outw %0, %1" :: "a"(val), "Nd"(port));
+}
+
+static inline u16 inw(u16 port)
+{
+    u16 val;
+
+    asm volatile("inw %1, %0" : "=a"(val) : "Nd"(port));
+    return val;
+}
