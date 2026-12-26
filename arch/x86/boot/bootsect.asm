@@ -16,8 +16,6 @@ bootmagic  equ 0x4b455354
 e820buf    equ 0x8000
 e820max    equ 32
 a20port    equ 0x92
-spt        equ 18
-heads      equ 2
 codesel    equ 0x08
 datasel    equ 0x10
 
@@ -60,6 +58,20 @@ e820end:
     mov dword [bootinfo], bootmagic
     mov dword [bootinfo + 8], e820buf
 
+    mov byte [spt], 18
+    mov byte [heads], 2
+    mov ah, 0x08
+    mov dl, [drive]
+    int 0x13
+    jc .geom
+    test cl, 0x3f
+    jz .geom
+    mov byte [spt], cl
+    and byte [spt], 0x3f
+    inc dh
+    mov byte [heads], dh
+.geom:
+
     mov ax, kernelseg
     mov es, ax
     xor bx, bx
@@ -96,12 +108,12 @@ read:
     push bx
     mov ax, [lba]
     xor dx, dx
-    mov cx, spt
+    mov cx, [spt]
     div cx
     mov cl, dl
     inc cl
     xor dx, dx
-    mov bx, heads
+    mov bx, [heads]
     div bx
     mov ch, al
     mov dh, dl
@@ -156,6 +168,8 @@ gdtdesc:
 drive db 0
 lba   dw 0
 tries db 0
+spt   db 0
+heads db 0
 
 times 510 - ($ - $$) db 0
 dw 0xaa55
